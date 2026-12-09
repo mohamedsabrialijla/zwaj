@@ -1,0 +1,3359 @@
+html:has(body.kaheel-admin) {
+    font-size: 16px !important;
+    background: oklch(98.5% 0.006 75) !important;
+}
+
+body.kaheel-admin {
+    --background: oklch(98.5% 0.006 75);
+    --foreground: oklch(42% 0.09 235);
+    --card: oklch(100% 0 0);
+    --primary: oklch(42% 0.09 235);
+    --primary-foreground: oklch(99% 0.002 85);
+    --secondary: oklch(95.5% 0.008 80);
+    --secondary-foreground: oklch(42% 0.09 235);
+    --muted: oklch(96% 0.006 80);
+    --muted-foreground: oklch(50% 0.012 70);
+    --accent: oklch(94% 0.018 68);
+    --accent-foreground: oklch(42% 0.09 235);
+    --border: oklch(89% 0.008 78);
+    --destructive: oklch(57% 0.2 27);
+    --font-sans: "Work Sans", "IBM Plex Sans Arabic", ui-sans-serif, system-ui, sans-serif;
+    --font-display: "Instrument Serif", "IBM Plex Sans Arabic", serif;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: var(--background) !important;
+    color: var(--foreground) !important;
+    font-family: var(--font-sans) !important;
+}
+
+body.kaheel-admin.header-fixed,
+body.kaheel-admin.header-tablet-and-mobile-fixed {
+    padding-top: 0 !important;
+}
+
+body.kaheel-admin .ka-shell,
+body.kaheel-admin .ka-shell * {
+    box-sizing: border-box;
+}
+
+body.kaheel-admin .ka-shell {
+    min-height: 100vh;
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+}
+
+body.kaheel-admin .ka-shell h1,
+body.kaheel-admin .ka-shell h2,
+body.kaheel-admin .ka-shell h3,
+body.kaheel-admin .ka-shell p,
+body.kaheel-admin .ka-shell ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+body.kaheel-admin .ka-aside {
+    display: none;
+}
+
+body.kaheel-admin .ka-content {
+    min-width: 0;
+}
+
+body.kaheel-admin .ka-top {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 4.5rem;
+    padding: 0 1.25rem;
+    border-bottom: 1px solid var(--border);
+    background: color-mix(in oklab, var(--background) 90%, transparent);
+    backdrop-filter: blur(24px);
+}
+
+body.kaheel-admin .ka-head-start,
+body.kaheel-admin .ka-head-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+body.kaheel-admin .ka-head-actions {
+    gap: 0.25rem;
+}
+
+body.kaheel-admin .ka-notice {
+    position: relative;
+}
+
+body.kaheel-admin .ka-notice .ka-unread {
+    position: absolute;
+    z-index: 2;
+    top: 0.05rem;
+    inset-inline-end: 0;
+}
+
+body.kaheel-admin .ka-notice-menu {
+    position: absolute;
+    z-index: 30;
+    top: calc(100% + 0.4rem);
+    inset-inline-end: 0;
+    width: min(20rem, calc(100vw - 2rem));
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    background: #fff;
+    box-shadow: 0 12px 32px rgb(0 0 0 / 0.12);
+    padding: 0.35rem;
+}
+
+body.kaheel-admin .ka-notice-empty {
+    margin: 0;
+    padding: 0.7rem;
+    color: var(--muted-foreground);
+    font-size: 0.8125rem;
+}
+
+body.kaheel-admin button.ka-notice-item {
+    all: unset;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+    width: 100%;
+    border-radius: 0.5rem;
+    padding: 0.55rem 0.65rem;
+    cursor: pointer;
+    text-align: start;
+}
+
+body.kaheel-admin button.ka-notice-item:hover {
+    background: var(--muted);
+}
+
+body.kaheel-admin .ka-notice-item strong {
+    font-size: 0.8125rem;
+}
+
+body.kaheel-admin .ka-notice-item span,
+body.kaheel-admin .ka-notice-item time {
+    color: var(--muted-foreground);
+    font-size: 0.75rem;
+}
+
+body.kaheel-admin .ka-unread {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.15rem;
+    height: 1.15rem;
+    margin-inline-start: 0.35rem;
+    padding-inline: 0.28rem;
+    border-radius: 999px;
+    background: oklch(62% 0.2 25);
+    color: #fff;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    line-height: 1;
+}
+
+body.kaheel-admin .ka-chat-launch {
+    position: relative;
+}
+
+body.kaheel-admin .ka-chat-launch .ka-unread {
+    position: absolute;
+    top: -0.45rem;
+    inset-inline-end: -0.45rem;
+    margin: 0;
+}
+
+body.kaheel-admin .ka-unread-note {
+    margin: 0;
+    color: oklch(45% 0.16 25);
+    font-size: 0.8125rem;
+    font-weight: 600;
+}
+
+body.kaheel-admin .ka-admin-title {
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.25;
+}
+
+body.kaheel-admin .ka-admin-role {
+    font-size: 0.75rem;
+    line-height: 1.25;
+    color: var(--muted-foreground);
+}
+
+body.kaheel-admin button.ka-icon-btn {
+    all: unset;
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 0.375rem;
+    color: var(--foreground);
+    cursor: pointer;
+}
+
+body.kaheel-admin button.ka-icon-btn:hover {
+    background: var(--accent);
+    color: var(--accent-foreground);
+}
+
+body.kaheel-admin button.ka-menu-btn {
+    border: 1px solid var(--border);
+    background: var(--background);
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.06);
+}
+
+body.kaheel-admin .ka-icon-btn svg,
+body.kaheel-admin .ka-nav svg,
+body.kaheel-admin .ka-section-title svg,
+body.kaheel-admin .ka-kpi svg {
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+body.kaheel-admin .ka-icon-btn svg,
+body.kaheel-admin .ka-nav svg,
+body.kaheel-admin .ka-section-title svg {
+    width: 1rem;
+    height: 1rem;
+}
+
+body.kaheel-admin .ka-kpi svg {
+    width: 1.25rem;
+    height: 1.25rem;
+    color: oklch(42% 0.09 235);
+}
+
+body.kaheel-admin .ka-brand {
+    display: block;
+    margin-bottom: 2.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border);
+    color: inherit;
+    text-decoration: none;
+}
+
+body.kaheel-admin .ka-forma {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    line-height: 1;
+    letter-spacing: 0;
+}
+
+body.kaheel-admin .ka-azure {
+    margin-inline-start: 0.5rem;
+    color: var(--primary);
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+}
+
+body.kaheel-admin .ka-ops {
+    display: block;
+    margin-top: 0.5rem;
+    color: var(--muted-foreground);
+    font-size: 0.75rem;
+    letter-spacing: 0;
+}
+
+body.kaheel-admin .ka-nav-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+body.kaheel-admin a.ka-nav {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    height: 2.25rem;
+    padding: 0 1rem;
+    border-radius: 0.375rem;
+    color: var(--foreground);
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+body.kaheel-admin a.ka-nav:hover {
+    background: var(--accent);
+    color: var(--accent-foreground);
+}
+
+body.kaheel-admin a.ka-nav.router-link-exact-active {
+    background: var(--secondary);
+    color: var(--secondary-foreground);
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.1);
+}
+
+body.kaheel-admin .ka-main {
+    width: min(90rem, 100%);
+    margin: 0 auto;
+    padding: 1.25rem;
+}
+
+body.kaheel-admin .ka-page {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+}
+
+body.kaheel-admin .ka-eyebrow {
+    color: var(--primary);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.24em;
+}
+
+body.kaheel-admin .ka-title {
+    margin-top: 0.75rem;
+    font-family: var(--font-display);
+    font-size: 2.25rem;
+    font-weight: 400;
+    line-height: 1.1;
+}
+
+body.kaheel-admin .ka-lead {
+    margin-top: 0.5rem;
+    color: var(--muted-foreground);
+    font-size: 0.875rem;
+    line-height: 1.5;
+}
+
+body.kaheel-admin .ka-kpis {
+    display: grid;
+    gap: 1px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 0.375rem;
+    background: var(--border);
+}
+
+body.kaheel-admin .ka-kpi {
+    background: var(--background);
+    padding: 1.5rem;
+}
+
+body.kaheel-admin .ka-kpi-value {
+    margin-top: 1.25rem;
+    font-size: 1.5rem;
+    font-weight: 500;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+}
+
+body.kaheel-admin .ka-kpi-label {
+    margin-top: 0.25rem;
+    font-size: 0.875rem;
+}
+
+body.kaheel-admin .ka-kpi-hint {
+    margin-top: 0.25rem;
+    color: var(--muted-foreground);
+    font-size: 0.75rem;
+}
+
+body.kaheel-admin .ka-split,
+body.kaheel-admin .ka-split-even {
+    display: grid;
+    gap: 1.5rem;
+}
+
+body.kaheel-admin .ka-panel {
+    border: 1px solid var(--border);
+    border-radius: 0.375rem;
+    background: color-mix(in oklab, var(--card) 30%, transparent);
+    padding: 1.25rem;
+}
+
+body.kaheel-admin .ka-section-title {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+body.kaheel-admin .ka-section-title svg {
+    color: oklch(42% 0.09 235);
+}
+
+body.kaheel-admin .ka-chart {
+    width: 100%;
+    height: 280px;
+    display: block;
+}
+
+body.kaheel-admin .ka-chart.short {
+    height: 260px;
+}
+
+body.kaheel-admin .ka-chart text {
+    fill: currentColor;
+    font-size: 11px;
+    font-family: var(--font-sans);
+}
+
+body.kaheel-admin .ka-legend {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.25rem;
+    margin-top: 0.75rem;
+    color: var(--muted-foreground);
+    font-size: 0.75rem;
+}
+
+body.kaheel-admin .ka-legend li,
+body.kaheel-admin .ka-series {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+body.kaheel-admin .ka-dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 999px;
+    flex: none;
+}
+
+body.kaheel-admin .ka-series {
+    margin-top: 0.75rem;
+    color: var(--muted-foreground);
+    font-size: 0.75rem;
+    gap: 1rem;
+}
+
+body.kaheel-admin .ka-sla {
+    border-top: 1px solid var(--border);
+}
+
+body.kaheel-admin .ka-sla li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.875rem;
+}
+
+body.kaheel-admin .ka-sla li:last-child {
+    border-bottom: 0;
+}
+
+body.kaheel-admin .ka-sla .hint,
+body.kaheel-admin .ka-end .hint {
+    color: var(--muted-foreground);
+    font-size: 0.75rem;
+}
+
+body.kaheel-admin .ka-end {
+    text-align: end;
+}
+
+body.kaheel-admin .ka-end strong {
+    font-weight: 500;
+}
+
+body.kaheel-admin .ka-table-wrap {
+    overflow-x: auto;
+}
+
+body.kaheel-admin table.ka-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+}
+
+body.kaheel-admin table.ka-table.wide {
+    min-width: 46rem;
+}
+
+body.kaheel-admin table.ka-table.mid {
+    min-width: 42rem;
+}
+
+body.kaheel-admin table.ka-table th {
+    padding: 0.5rem;
+    border-bottom: 1px solid var(--border);
+    color: var(--muted-foreground);
+    font-size: 0.75rem;
+    font-weight: 500;
+    text-align: start;
+    white-space: nowrap;
+}
+
+body.kaheel-admin table.ka-table td {
+    padding: 0.75rem 0.5rem;
+    border-bottom: 1px solid color-mix(in oklab, var(--border) 60%, transparent);
+    text-align: start;
+    white-space: nowrap;
+    font-weight: 400;
+}
+
+body.kaheel-admin table.ka-table td.ka-primary {
+    color: var(--primary);
+}
+
+body.kaheel-admin .ka-empty {
+    color: var(--muted-foreground);
+    text-align: center !important;
+}
+
+body.kaheel-admin .ka-mix {
+    display: grid;
+    gap: 1rem;
+}
+
+@media (min-width: 768px) {
+    body.kaheel-admin .ka-mix {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+body.kaheel-admin .ka-mix article {
+    border: 1px solid var(--border);
+    border-radius: 0.375rem;
+    padding: 1.25rem;
+}
+
+body.kaheel-admin .ka-mix h3 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 400;
+}
+
+body.kaheel-admin .ka-mix p {
+    font-size: 0.875rem;
+}
+
+body.kaheel-admin .ka-mix p.muted {
+    margin-top: 0.5rem;
+    color: var(--muted-foreground);
+}
+
+body.kaheel-admin .ka-bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 0.75rem;
+    height: 220px;
+    padding-top: 1rem;
+    overflow-x: auto;
+}
+
+body.kaheel-admin .ka-bar-col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 0.4rem;
+    min-width: 0;
+    height: 100%;
+    color: var(--muted-foreground);
+    font-size: 0.68rem;
+    text-align: center;
+}
+
+body.kaheel-admin .ka-bar-track {
+    width: 100%;
+    max-width: 2.4rem;
+    height: 160px;
+    border-radius: 4px 4px 0 0;
+    background: var(--muted);
+    display: flex;
+    align-items: flex-end;
+}
+
+body.kaheel-admin .ka-bar-fill {
+    width: 100%;
+    height: 0;
+    min-height: 0;
+    border-radius: 4px 4px 0 0;
+    background: #c7783e;
+}
+
+body.kaheel-admin .ka-line {
+    fill: none;
+    stroke-width: 2.5;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+}
+
+body.kaheel-admin .ka-line.is-sales { stroke: #C7783E; }
+body.kaheel-admin .ka-line.is-cost { stroke: #8F6A4B; }
+body.kaheel-admin .ka-line.is-profit { stroke: #5C6B63; }
+
+body.kaheel-admin .ka-donut {
+    fill: none;
+}
+
+body.kaheel-admin .ka-legend li {
+    justify-content: space-between;
+}
+
+body.kaheel-admin .ka-legend em {
+    margin-inline-start: 0.5rem;
+    font-style: normal;
+    color: var(--foreground);
+    font-variant-numeric: tabular-nums;
+}
+
+body.kaheel-admin .ka-sla.is-warn strong {
+    color: #b45309;
+}
+
+body.kaheel-admin .ka-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    background: rgb(20 18 16 / 45%);
+}
+
+body.kaheel-admin .ka-sheet {
+    position: fixed;
+    z-index: 70;
+    top: 0;
+    bottom: 0;
+    inset-inline-start: 0;
+    width: min(18rem, 88vw);
+    padding: 1.25rem;
+    background: var(--background);
+    border-inline-end: 1px solid var(--border);
+    overflow: auto;
+}
+
+@media (min-width: 640px) {
+    body.kaheel-admin .ka-kpis {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    body.kaheel-admin .ka-mix {
+        grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    }
+}
+
+@media (min-width: 1024px) {
+    body.kaheel-admin .ka-shell {
+        display: grid;
+        grid-template-columns: 17rem minmax(0, 1fr);
+    }
+
+    body.kaheel-admin .ka-aside {
+        display: block;
+        position: sticky;
+        top: 0;
+        align-self: start;
+        height: 100vh;
+        overflow: auto;
+        padding: 1.25rem;
+        border-inline-end: 1px solid var(--border);
+        background: color-mix(in oklab, var(--card) 35%, var(--background));
+    }
+
+    body.kaheel-admin .ka-menu-btn,
+    body.kaheel-admin .ka-backdrop,
+    body.kaheel-admin .ka-sheet {
+        display: none !important;
+    }
+
+    body.kaheel-admin .ka-top {
+        padding-inline: 2rem;
+    }
+
+    body.kaheel-admin .ka-main {
+        padding: 2rem;
+    }
+}
+
+body.kaheel-admin .ka-suppliers,
+body.kaheel-admin .ka-suppliers h1,
+body.kaheel-admin .ka-suppliers h2,
+body.kaheel-admin .ka-suppliers p,
+body.kaheel-admin .ka-suppliers span {
+    color: var(--foreground);
+}
+
+body.kaheel-admin .ka-sup-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+body.kaheel-admin .ka-suppliers p.ka-sup-kicker {
+    color: var(--primary);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+}
+
+body.kaheel-admin .ka-suppliers h1 {
+    margin-top: 0.5rem;
+    font-family: var(--font-display);
+    font-size: 2.25rem;
+    font-weight: 400;
+    line-height: 1.1;
+}
+
+body.kaheel-admin .ka-suppliers p.ka-sup-lead,
+body.kaheel-admin .ka-suppliers p.ka-sup-muted,
+body.kaheel-admin .ka-sup-dialog p.ka-sup-muted {
+    margin-top: 0.25rem;
+    color: var(--muted-foreground);
+    font-size: 0.875rem;
+}
+
+body.kaheel-admin .ka-suppliers p.ka-sup-lead {
+    margin-top: 0.5rem;
+}
+
+body.kaheel-admin .ka-sup-grid {
+    display: grid;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+body.kaheel-admin .ka-sup-card {
+    border: 1px solid var(--border);
+    border-radius: 0.375rem;
+    background: color-mix(in oklab, var(--card) 30%, transparent);
+    padding: 1.25rem;
+}
+
+body.kaheel-admin .ka-sup-card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+}
+
+body.kaheel-admin .ka-sup-truck {
+    width: 1.25rem;
+    height: 1.25rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    color: oklch(42% 0.09 235);
+}
+
+body.kaheel-admin .ka-sup-card-top .is-on {
+    color: #10b981;
+    font-size: 0.75rem;
+}
+
+body.kaheel-admin .ka-sup-card-top .is-off {
+    color: var(--muted-foreground);
+    font-size: 0.75rem;
+}
+
+body.kaheel-admin .ka-sup-card h2 {
+    margin-top: 1.25rem;
+    font-size: 1.125rem;
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+body.kaheel-admin .ka-suppliers p.ka-sup-rate {
+    margin-top: 0.75rem;
+    font-size: 0.875rem;
+}
+
+body.kaheel-admin .ka-sup-rate span {
+    color: var(--primary);
+}
+
+body.kaheel-admin .ka-sup-contact {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.875rem;
+}
+
+body.kaheel-admin .ka-sup-contact p + p {
+    margin-top: 0.25rem;
+}
+
+body.kaheel-admin button.ka-btn {
+    all: unset;
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 0.375rem;
+    font-family: var(--font-sans);
+    font-weight: 500;
+    line-height: 1;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+body.kaheel-admin button.ka-btn svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+body.kaheel-admin button.ka-btn-primary {
+    height: 2.25rem;
+    padding: 0 1rem;
+    background: var(--primary);
+    color: var(--primary-foreground);
+    font-size: 0.875rem;
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.08);
+}
+
+body.kaheel-admin button.ka-btn-primary svg {
+    width: 1rem;
+    height: 1rem;
+}
+
+body.kaheel-admin button.ka-btn-primary:hover {
+    background: color-mix(in oklab, var(--primary) 90%, black);
+}
+
+body.kaheel-admin button.ka-btn-outline {
+    height: 2rem;
+    margin-top: 1rem;
+    padding: 0 0.75rem;
+    border: 1px solid var(--border);
+    background: var(--background);
+    color: var(--foreground);
+    font-size: 0.75rem;
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.05);
+}
+
+body.kaheel-admin button.ka-btn-outline svg {
+    width: 0.875rem;
+    height: 0.875rem;
+}
+
+body.kaheel-admin button.ka-btn-outline:hover {
+    background: var(--accent);
+}
+
+body.kaheel-admin button.ka-btn.ka-btn-danger {
+    height: 2.25rem;
+    margin-top: 0;
+    padding: 0 1rem;
+    border: 1px solid var(--destructive);
+    background: #fff;
+    color: var(--destructive);
+    font-size: 0.875rem;
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.05);
+}
+
+body.kaheel-admin button.ka-btn.ka-btn-danger:hover:not(:disabled) {
+    background: color-mix(in oklab, var(--destructive) 10%, #fff);
+}
+
+body.kaheel-admin button.ka-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+body.kaheel-admin .ka-sup-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    background: rgb(0 0 0 / 0.8);
+}
+
+body.kaheel-admin .ka-sup-dialog {
+    position: fixed;
+    z-index: 81;
+    top: 50%;
+    left: 50%;
+    width: min(32rem, calc(100vw - 2rem));
+    max-height: calc(100vh - 2rem);
+    overflow: auto;
+    transform: translate(-50%, -50%);
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    background: var(--background);
+    padding: 1.5rem;
+    box-shadow: 0 10px 30px rgb(0 0 0 / 0.16);
+}
+
+body.kaheel-admin .ka-sup-dialog h2 {
+    font-size: 1.125rem;
+    font-weight: 600;
+    line-height: 1;
+}
+
+body.kaheel-admin .ka-sup-x {
+    all: unset;
+    box-sizing: border-box;
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    display: inline-flex;
+    opacity: 0.7;
+    cursor: pointer;
+}
+
+body.kaheel-admin .ka-sup-x svg {
+    width: 1rem;
+    height: 1rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+body.kaheel-admin .ka-sup-form {
+    display: grid;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+body.kaheel-admin .ka-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+}
+
+body.kaheel-admin .ka-field input:not([type="file"]) {
+    all: unset;
+    box-sizing: border-box;
+    height: 2.25rem;
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 0.375rem;
+    background-color: var(--background);
+    padding: 0 0.75rem;
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.04);
+}
+
+body.kaheel-admin .ka-field input:focus,
+body.kaheel-admin .ka-field textarea:focus {
+    outline: 1px solid var(--foreground);
+}
+
+body.kaheel-admin .ka-field textarea {
+    all: unset;
+    appearance: none;
+    box-sizing: border-box;
+    display: block;
+    width: 100%;
+    min-height: 4.5rem;
+    border: 1px solid var(--border);
+    border-radius: 0.375rem;
+    background-color: var(--background);
+    padding: 0.5rem 0.75rem;
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    line-height: 1.5;
+    resize: none;
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.04);
+}
+
+body.kaheel-admin .ka-item-split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+    grid-column: 1 / -1;
+}
+
+body.kaheel-admin .ka-check {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+}
+
+body.kaheel-admin .ka-check input {
+    appearance: none;
+    width: 1rem;
+    height: 1rem;
+    margin: 0;
+    border: 1px solid var(--border);
+    border-radius: 0.2rem;
+    background: var(--background) center / 0.75rem no-repeat;
+    accent-color: var(--primary);
+}
+
+body.kaheel-admin .ka-check input:checked {
+    border-color: var(--primary);
+    background-color: var(--primary);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
+}
+
+body.kaheel-admin .ka-suppliers p.ka-sup-error {
+    color: var(--destructive);
+    font-size: 0.875rem;
+}
+
+body.kaheel-admin button.ka-btn.ka-sup-submit {
+    grid-column: 1 / -1;
+    width: 100%;
+}
+
+body.kaheel-admin .ka-packages,
+body.kaheel-admin .ka-packages h1,
+body.kaheel-admin .ka-packages h2,
+body.kaheel-admin .ka-packages p,
+body.kaheel-admin .ka-packages span {
+    color: var(--foreground);
+}
+
+body.kaheel-admin .ka-packages h1 {
+    margin-top: 0.5rem;
+    font-family: var(--font-display);
+    font-size: 2.25rem;
+    font-weight: 400;
+    line-height: 1.1;
+}
+
+body.kaheel-admin .ka-pkg-grid {
+    display: grid;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+body.kaheel-admin .ka-pkg-card {
+    border: 1px solid var(--border);
+    border-radius: 0.375rem;
+    background: color-mix(in oklab, var(--card) 30%, transparent);
+    padding: 1.25rem;
+}
+
+body.kaheel-admin .ka-pkg-top,
+body.kaheel-admin .ka-pkg-tier-top,
+body.kaheel-admin .ka-pkg-subhead,
+body.kaheel-admin .ka-item-foot {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+body.kaheel-admin .ka-pkg-code,
+body.kaheel-admin .ka-pkg-subhead p {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--primary);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+}
+
+body.kaheel-admin .ka-pkg-code {
+    letter-spacing: 0.2em;
+    font-weight: 500;
+}
+
+body.kaheel-admin .ka-pkg-card h2 {
+    margin-top: 0.25rem;
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 400;
+}
+
+body.kaheel-admin .ka-pkg-top .is-on,
+body.kaheel-admin .ka-pkg-tier-top .is-on {
+    color: #059669;
+    font-size: 0.75rem;
+}
+
+body.kaheel-admin .ka-pkg-tier-top .is-on {
+    font-size: 11px;
+}
+
+body.kaheel-admin .ka-pkg-top .is-off,
+body.kaheel-admin .ka-pkg-tier-top .is-off {
+    color: var(--muted-foreground);
+    font-size: 0.75rem;
+}
+
+body.kaheel-admin .ka-pkg-subhead {
+    align-items: center;
+    margin-top: 1rem;
+}
+
+body.kaheel-admin .ka-pkg-subhead svg,
+body.kaheel-admin .ka-pkg-actions svg {
+    width: 0.875rem;
+    height: 0.875rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+body.kaheel-admin .ka-packages ul.ka-pkg-tiers {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+    padding: 0;
+}
+
+body.kaheel-admin .ka-pkg-tiers li {
+    border: 1px solid color-mix(in oklab, var(--border) 60%, transparent);
+    border-radius: 0.375rem;
+    background: color-mix(in oklab, var(--background) 40%, transparent);
+    padding: 0.75rem;
+}
+
+body.kaheel-admin .ka-pkg-tiers li.is-empty {
+    border-style: dashed;
+    color: var(--muted-foreground);
+    font-size: 0.75rem;
+}
+
+body.kaheel-admin .ka-pkg-tier-name {
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+body.kaheel-admin .ka-pkg-prices {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+}
+
+body.kaheel-admin .ka-pkg-prices p {
+    color: var(--muted-foreground);
+    font-size: 0.75rem;
+}
+
+body.kaheel-admin .ka-pkg-prices strong {
+    display: block;
+    margin-top: 0.125rem;
+    font-size: 0.875rem;
+    font-weight: 400;
+}
+
+body.kaheel-admin .ka-pkg-prices strong.is-primary {
+    color: var(--primary);
+    font-weight: 600;
+}
+
+body.kaheel-admin .ka-pkg-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+}
+
+body.kaheel-admin .ka-pkg-orders {
+    margin-top: 0.75rem;
+    color: var(--muted-foreground);
+    font-size: 0.75rem;
+}
+
+body.kaheel-admin .ka-pkg-copy,
+body.kaheel-admin .ka-field select {
+    height: 2rem;
+    border: 1px solid var(--border);
+    border-radius: 0.375rem;
+    background: var(--background);
+    color: var(--foreground);
+    padding: 0 0.5rem;
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+}
+
+body.kaheel-admin .ka-field select {
+    height: 2.25rem;
+    width: 100%;
+    font-size: 0.875rem;
+}
+
+body.kaheel-admin button.ka-btn.ka-btn-inline,
+body.kaheel-admin button.ka-btn.ka-btn-ghost,
+body.kaheel-admin button.ka-btn.ka-btn-soft {
+    height: 2rem;
+    margin-top: 0;
+    padding: 0 0.75rem;
+    font-size: 0.75rem;
+}
+
+body.kaheel-admin button.ka-btn.ka-btn-ghost {
+    background: transparent;
+    color: var(--foreground);
+}
+
+body.kaheel-admin button.ka-btn.ka-btn-soft {
+    background: var(--secondary);
+    color: var(--secondary-foreground);
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.05);
+}
+
+body.kaheel-admin button.ka-btn.is-danger {
+    color: var(--destructive);
+}
+
+body.kaheel-admin .ka-check.ka-span,
+body.kaheel-admin .ka-field.ka-span,
+body.kaheel-admin p.ka-sup-error.ka-span {
+    grid-column: 1 / -1;
+}
+
+body.kaheel-admin .ka-settings {
+    max-width: 48rem;
+}
+
+body.kaheel-admin .ka-settings,
+body.kaheel-admin .ka-settings h1,
+body.kaheel-admin .ka-settings p,
+body.kaheel-admin .ka-settings span {
+    color: var(--foreground);
+}
+
+body.kaheel-admin .ka-settings p.ka-sup-kicker {
+    color: var(--primary);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+}
+
+body.kaheel-admin .ka-settings h1 {
+    margin-top: 0.5rem;
+    font-family: var(--font-display);
+    font-size: 2.25rem;
+    font-weight: 400;
+    line-height: 1.1;
+}
+
+body.kaheel-admin .ka-settings p.ka-sup-lead,
+body.kaheel-admin .ka-settings p.ka-sup-muted {
+    margin-top: 0.5rem;
+    color: var(--muted-foreground);
+    font-size: 0.875rem;
+}
+
+body.kaheel-admin .ka-set-list {
+    margin-top: 2rem;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 0.375rem;
+}
+
+body.kaheel-admin .ka-set-row {
+    display: grid;
+    gap: 0.75rem;
+    margin: 0;
+    padding: 1.25rem;
+    border-bottom: 1px solid var(--border);
+}
+
+body.kaheel-admin .ka-set-row:last-child {
+    border-bottom: 0;
+}
+
+body.kaheel-admin .ka-set-label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+body.kaheel-admin .ka-set-label svg {
+    width: 1rem;
+    height: 1rem;
+    flex: none;
+    fill: none;
+    stroke: var(--primary);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+body.kaheel-admin .ka-set-key {
+    display: block;
+    margin-top: 0.25rem;
+    color: var(--muted-foreground);
+    font-size: 0.75rem;
+    font-weight: 400;
+}
+
+body.kaheel-admin .ka-set-row input {
+    all: unset;
+    box-sizing: border-box;
+    width: 100%;
+    height: 2.25rem;
+    border: 1px solid var(--border);
+    border-radius: 0.375rem;
+    background: transparent;
+    padding: 0 0.75rem;
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.04);
+}
+
+body.kaheel-admin .ka-set-row input:focus {
+    outline: 1px solid var(--foreground);
+}
+
+body.kaheel-admin .ka-settings p.ka-set-ok,
+body.kaheel-admin .ka-settings p.ka-set-error {
+    margin-top: 1rem;
+    font-size: 0.875rem;
+}
+
+body.kaheel-admin .ka-settings p.ka-set-ok {
+    color: #10b981;
+}
+
+body.kaheel-admin .ka-settings p.ka-set-error {
+    color: var(--destructive);
+}
+
+body.kaheel-admin button.ka-btn.ka-set-save {
+    margin-top: 1.25rem;
+}
+
+@media (min-width: 640px) {
+    body.kaheel-admin .ka-set-row {
+        grid-template-columns: 1fr 16rem;
+        align-items: center;
+    }
+}
+
+body.kaheel-admin .ka-sup-dialog.is-wide {
+    width: min(56rem, calc(100vw - 2rem));
+}
+
+body.kaheel-admin .ka-item {
+    margin-top: 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: 0.375rem;
+    padding: 0.75rem;
+}
+
+body.kaheel-admin .ka-item-grid {
+    display: grid;
+    gap: 0.75rem;
+}
+
+body.kaheel-admin .ka-item-grid .ka-field > span::after {
+    content: " *";
+    color: var(--destructive, #b42318);
+}
+
+body.kaheel-admin .ka-item-foot {
+    align-items: center;
+    margin-top: 0.75rem;
+}
+
+@media (min-width: 640px) {
+    body.kaheel-admin .ka-sup-form,
+    body.kaheel-admin .ka-item-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    body.kaheel-admin .ka-item-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 768px) {
+    body.kaheel-admin .ka-sup-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (min-width: 1280px) {
+    body.kaheel-admin .ka-kpis {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    body.kaheel-admin .ka-sup-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    body.kaheel-admin .ka-pkg-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    body.kaheel-admin .ka-split {
+        grid-template-columns: 1.6fr 1fr;
+    }
+
+    body.kaheel-admin .ka-split-even {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+body.kaheel-admin .ka-roles,
+body.kaheel-admin .ka-roles h1,
+body.kaheel-admin .ka-roles h2,
+body.kaheel-admin .ka-roles p,
+body.kaheel-admin .ka-roles span {
+    color: var(--foreground);
+}
+
+body.kaheel-admin .ka-roles p.ka-sup-kicker {
+    color: var(--primary);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+}
+
+body.kaheel-admin .ka-roles h1 {
+    margin-top: 0.5rem;
+    font-family: var(--font-display);
+    font-size: 2.25rem;
+    font-weight: 400;
+    line-height: 1.1;
+}
+
+body.kaheel-admin .ka-roles p.ka-sup-lead,
+body.kaheel-admin .ka-roles p.ka-sup-muted {
+    margin-top: 0.5rem;
+    color: var(--muted-foreground);
+    font-size: 0.875rem;
+}
+
+body.kaheel-admin .ka-role-grid {
+    display: grid;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+body.kaheel-admin .ka-role-card,
+body.kaheel-admin .ka-role-staff {
+    border: 1px solid var(--border);
+    border-radius: 0.375rem;
+    background: color-mix(in oklab, var(--card) 30%, transparent);
+    padding: 1.25rem;
+}
+
+body.kaheel-admin .ka-role-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+body.kaheel-admin .ka-role-card h2,
+body.kaheel-admin .ka-role-staff h2 {
+    font-size: 1.125rem;
+    font-weight: 500;
+}
+
+body.kaheel-admin .ka-role-staff h2 {
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+body.kaheel-admin .ka-role-top .is-on {
+    color: #10b981;
+    font-size: 0.75rem;
+}
+
+body.kaheel-admin .ka-role-top .is-off {
+    color: var(--muted-foreground);
+    font-size: 0.75rem;
+}
+
+body.kaheel-admin .ka-roles p.ka-role-meta {
+    margin-top: 0.5rem;
+    color: var(--muted-foreground);
+    font-size: 0.75rem;
+}
+
+body.kaheel-admin .ka-roles ul.ka-role-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    margin-top: 0.75rem;
+    padding: 0;
+}
+
+body.kaheel-admin .ka-role-tags li {
+    border: 1px solid var(--border);
+    border-radius: 0.25rem;
+    padding: 0.125rem 0.5rem;
+    color: var(--muted-foreground);
+    font-size: 11px;
+}
+
+body.kaheel-admin .ka-role-actions {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 1rem;
+}
+
+body.kaheel-admin .ka-role-staff {
+    margin-top: 2.5rem;
+}
+
+body.kaheel-admin .ka-roles .ka-role-staff ul {
+    margin-top: 1rem;
+    padding: 0;
+}
+
+body.kaheel-admin .ka-role-staff li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.875rem;
+}
+
+body.kaheel-admin .ka-role-staff li:last-child {
+    border-bottom: 0;
+}
+
+body.kaheel-admin .ka-role-staff li > div {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    min-width: 0;
+}
+
+body.kaheel-admin .ka-role-staff li > div p {
+    display: block;
+}
+
+body.kaheel-admin .ka-role-staff p.ka-sup-muted {
+    margin-top: 0;
+    font-size: 0.75rem;
+}
+
+body.kaheel-admin .ka-role-staff select {
+    height: 2.25rem;
+    min-width: 12rem;
+    border: 1px solid var(--border);
+    border-radius: 0.375rem;
+    background: var(--background);
+    color: var(--foreground);
+    padding: 0 0.75rem;
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+}
+
+body.kaheel-admin .ka-role-staff select:disabled {
+    opacity: 0.6;
+}
+
+body.kaheel-admin .ka-sup-dialog.ka-role-dialog {
+    width: min(42rem, calc(100vw - 2rem));
+    max-height: 85vh;
+}
+
+body.kaheel-admin .ka-role-form {
+    display: grid;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+body.kaheel-admin .ka-role-perms,
+body.kaheel-admin .ka-role-modules {
+    display: grid;
+    gap: 0.75rem;
+}
+
+body.kaheel-admin .ka-role-module {
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    padding: 0.75rem;
+}
+
+body.kaheel-admin .ka-role-module-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.65rem;
+}
+
+body.kaheel-admin .ka-role-actions-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+}
+
+body.kaheel-admin .ka-staff-role {
+    grid-column: 1 / -1;
+}
+
+body.kaheel-admin .ka-role-perm {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    border: 1px solid var(--border);
+    border-radius: 0.375rem;
+    padding: 0.5rem;
+    font-size: 0.875rem;
+}
+
+body.kaheel-admin .ka-role-perm input,
+body.kaheel-admin .ka-role-active input {
+    appearance: none;
+    width: 1rem;
+    height: 1rem;
+    margin: 0;
+    flex: none;
+    border: 1px solid var(--border);
+    border-radius: 0.2rem;
+    background: var(--background) center / 0.75rem no-repeat;
+}
+
+body.kaheel-admin .ka-role-perm input:checked,
+body.kaheel-admin .ka-role-active input:checked {
+    border-color: var(--primary);
+    background-color: var(--primary);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
+}
+
+body.kaheel-admin .ka-roles p.ka-set-error {
+    margin-top: 0.75rem;
+    color: var(--destructive);
+    font-size: 0.875rem;
+}
+
+@media (min-width: 640px) {
+    body.kaheel-admin .ka-role-form {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    body.kaheel-admin .ka-role-perms,
+    body.kaheel-admin .ka-role-modules,
+    body.kaheel-admin .ka-role-active,
+    body.kaheel-admin .ka-role-form .ka-set-error,
+    body.kaheel-admin .ka-role-form button,
+    body.kaheel-admin .ka-staff-role {
+        grid-column: 1 / -1;
+    }
+
+    body.kaheel-admin .ka-role-perms {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    body.kaheel-admin .ka-role-actions-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 768px) {
+    body.kaheel-admin .ka-role-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (min-width: 1280px) {
+    body.kaheel-admin .ka-role-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+body.kaheel-admin .ka-staff-table {
+    margin-top: 2rem;
+    overflow: auto;
+    border: 1px solid var(--border);
+    border-radius: 0.375rem;
+}
+
+body.kaheel-admin .ka-staff-table table {
+    width: 100%;
+    border-collapse: collapse;
+    background: transparent;
+}
+
+body.kaheel-admin .ka-staff-table th,
+body.kaheel-admin .ka-staff-table td {
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--border);
+    text-align: start;
+    vertical-align: middle;
+    font-size: 0.875rem;
+    color: var(--foreground);
+    background: transparent;
+}
+
+body.kaheel-admin .ka-staff-table th {
+    color: var(--muted-foreground);
+    font-weight: 500;
+}
+
+body.kaheel-admin .ka-staff-table tr:last-child td {
+    border-bottom: 0;
+}
+
+body.kaheel-admin .ka-roles.ka-staff p.ka-staff-name {
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+body.kaheel-admin .ka-roles.ka-staff td p.ka-sup-muted {
+    margin-top: 0;
+    font-size: 0.75rem;
+}
+
+body.kaheel-admin .ka-staff-count {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-size: 0.75rem;
+}
+
+body.kaheel-admin .ka-staff-count svg {
+    width: 0.75rem;
+    height: 0.75rem;
+    fill: none;
+    stroke: var(--primary);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+body.kaheel-admin .ka-staff .is-on {
+    color: #10b981;
+}
+
+body.kaheel-admin .ka-staff .is-off {
+    color: var(--muted-foreground);
+}
+
+body.kaheel-admin .ka-staff button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+body.kaheel-admin .ka-staff-grant,
+body.kaheel-admin .ka-staff .ka-role-form > .ka-field:last-of-type {
+    grid-column: 1 / -1;
+}
+
+body.kaheel-admin .ka-staff-grant > p {
+    margin-bottom: 0.75rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+body.kaheel-admin .ka-staff-grant .ka-role-perms {
+    border: 1px solid var(--border);
+    border-radius: 0.375rem;
+    padding: 1rem;
+}
+
+body.kaheel-admin .ka-roles.ka-staff p.ka-set-error {
+    margin-top: 0.75rem;
+    color: var(--destructive);
+    font-size: 0.875rem;
+}
+
+body.kaheel-admin .ka-alt,
+body.kaheel-admin .ka-alt h1,
+body.kaheel-admin .ka-alt h2,
+body.kaheel-admin .ka-alt p,
+body.kaheel-admin .ka-alt li,
+body.kaheel-admin .ka-alt span {
+    color: var(--foreground);
+}
+
+body.kaheel-admin .ka-alt p.ka-sup-kicker {
+    color: var(--primary);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+}
+
+body.kaheel-admin .ka-alt h1 {
+    margin-top: 0.5rem;
+    font-family: var(--font-display);
+    font-size: 2.25rem;
+    font-weight: 400;
+    line-height: 1.1;
+}
+
+body.kaheel-admin .ka-alt-help,
+body.kaheel-admin .ka-alt-add {
+    margin-top: 1.5rem;
+    border: 1px solid var(--border);
+    border-radius: 0.375rem;
+    padding: 1rem;
+}
+
+body.kaheel-admin .ka-alt-help {
+    background: color-mix(in oklab, var(--muted) 40%, transparent);
+    font-size: 0.875rem;
+    line-height: 1.75;
+}
+
+body.kaheel-admin .ka-alt p.ka-alt-help-title {
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+body.kaheel-admin .ka-alt ol.ka-alt-steps {
+    margin-top: 0.5rem;
+    padding-inline: 1.25rem;
+    list-style: decimal;
+    color: var(--muted-foreground);
+}
+
+body.kaheel-admin .ka-alt ol.ka-alt-steps li + li {
+    margin-top: 0.25rem;
+}
+
+body.kaheel-admin .ka-alt p.ka-alt-note,
+body.kaheel-admin .ka-alt p.ka-sup-muted {
+    margin-top: 0.5rem;
+    color: var(--muted-foreground);
+    font-size: 0.75rem;
+    line-height: 1.5;
+}
+
+body.kaheel-admin .ka-alt p.ka-alt-note + p.ka-alt-note {
+    margin-top: 0.5rem;
+}
+
+body.kaheel-admin .ka-alt-form {
+    display: grid;
+    gap: 0.75rem;
+    margin-top: 0.75rem;
+}
+
+body.kaheel-admin .ka-alt .ka-field span {
+    color: var(--muted-foreground);
+    font-size: 0.75rem;
+}
+
+body.kaheel-admin button.ka-btn.ka-alt-add-btn {
+    margin-top: 0.75rem;
+}
+
+body.kaheel-admin .ka-alt .ka-ord-ok {
+    margin-top: 0.75rem;
+}
+
+body.kaheel-admin .ka-alt-cats {
+    display: grid;
+    gap: 0.4rem;
+    margin: 1rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+body.kaheel-admin .ka-alt-cats li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: 0.375rem;
+    padding: 0.45rem 0.7rem;
+    font-size: 0.875rem;
+}
+
+body.kaheel-admin .ka-alt-filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+}
+
+body.kaheel-admin .ka-alt-filters > span {
+    color: var(--muted-foreground);
+    font-size: 0.75rem;
+}
+
+body.kaheel-admin .ka-alt-groups {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+}
+
+body.kaheel-admin .ka-alt-group {
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 0.375rem;
+    background: var(--card);
+}
+
+body.kaheel-admin .ka-alt-group header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    border-bottom: 1px solid var(--border);
+    background: color-mix(in oklab, var(--muted) 50%, transparent);
+    padding: 0.75rem 1rem;
+}
+
+body.kaheel-admin .ka-alt-group h2 {
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+body.kaheel-admin .ka-alt-group header span {
+    color: var(--muted-foreground);
+    font-size: 0.75rem;
+}
+
+body.kaheel-admin .ka-alt-row {
+    display: grid;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--border);
+}
+
+body.kaheel-admin .ka-alt-row:last-child {
+    border-bottom: 0;
+}
+
+body.kaheel-admin .ka-alt p.ka-alt-name {
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+body.kaheel-admin .ka-alt p.ka-alt-price {
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+body.kaheel-admin .ka-alt p.ka-alt-price.is-plus {
+    color: var(--primary);
+}
+
+body.kaheel-admin .ka-alt p.ka-alt-price.is-minus {
+    color: #059669;
+}
+
+body.kaheel-admin .ka-alt p.ka-alt-price.is-zero {
+    color: var(--muted-foreground);
+}
+
+body.kaheel-admin .ka-alt-row-actions,
+body.kaheel-admin .ka-alt-edit-names {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+body.kaheel-admin .ka-alt-edit-names,
+body.kaheel-admin .ka-alt-row input {
+    min-width: 0;
+}
+
+body.kaheel-admin .ka-alt-row input {
+    all: unset;
+    box-sizing: border-box;
+    width: 100%;
+    height: 2.25rem;
+    border: 1px solid var(--border);
+    border-radius: 0.375rem;
+    padding: 0 0.75rem;
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+}
+
+body.kaheel-admin .ka-alt-empty {
+    margin-top: 1.5rem;
+    border: 1px dashed var(--border);
+    border-radius: 0.375rem;
+    padding: 1.5rem;
+    color: var(--muted-foreground);
+    font-size: 0.875rem;
+    text-align: center;
+}
+
+body.kaheel-admin .ka-alt p.ka-set-error {
+    margin-top: 0.75rem;
+    color: var(--destructive);
+    font-size: 0.875rem;
+}
+
+@media (min-width: 640px) {
+    body.kaheel-admin .ka-alt-form,
+    body.kaheel-admin .ka-alt-edit-names {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    body.kaheel-admin .ka-alt-form {
+        display: grid;
+    }
+
+    body.kaheel-admin .ka-alt-row {
+        grid-template-columns: 1.6fr 1fr auto;
+        align-items: center;
+    }
+
+    body.kaheel-admin .ka-alt-edit-names {
+        display: grid;
+    }
+}
+
+@media (min-width: 1024px) {
+    body.kaheel-admin .ka-alt-form {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+body.kaheel-admin .ka-orders h1,
+body.kaheel-admin .ka-orders h2,
+body.kaheel-admin .ka-orders h3,
+body.kaheel-admin .ka-orders p,
+body.kaheel-admin .ka-orders strong {
+    color: var(--foreground);
+}
+
+body.kaheel-admin .ka-orders h1 {
+    margin: 0.5rem 0 0;
+    font-family: var(--font-display);
+    font-size: 2.25rem;
+    font-weight: 400;
+    line-height: 1.1;
+}
+
+body.kaheel-admin .ka-orders h2 {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+body.kaheel-admin .ka-orders h3 {
+    margin: 1.25rem 0 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+body.kaheel-admin .ka-orders p.ka-sup-kicker {
+    color: var(--primary);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+}
+
+body.kaheel-admin .ka-orders p.ka-sup-lead,
+body.kaheel-admin .ka-orders p.ka-sup-muted,
+body.kaheel-admin .ka-orders span.ka-sup-muted {
+    color: var(--muted-foreground);
+    font-size: 0.75rem;
+    font-weight: 400;
+}
+
+body.kaheel-admin .ka-orders p.ka-sup-lead {
+    margin-top: 0.35rem;
+    font-size: 0.875rem;
+}
+
+body.kaheel-admin .ka-ord-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.75rem;
+}
+
+body.kaheel-admin .ka-ord-search {
+    flex: 1;
+    min-width: 16rem;
+}
+
+body.kaheel-admin .ka-orders .ka-field select,
+body.kaheel-admin .ka-ord-select {
+    height: 2.25rem;
+    border: 1px solid var(--border);
+    border-radius: 0.375rem;
+    background: var(--background);
+    padding: 0 0.75rem;
+    color: var(--foreground);
+    font: inherit;
+}
+
+body.kaheel-admin .ka-ord-filters .ka-field select {
+    min-width: 14rem;
+}
+
+body.kaheel-admin .ka-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+}
+
+body.kaheel-admin .ka-ord-table {
+    margin-top: 1.25rem;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 0.375rem;
+    background: var(--card);
+}
+
+body.kaheel-admin .ka-ord-strong {
+    margin: 0;
+    font-weight: 600;
+}
+
+body.kaheel-admin .ka-ord-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    border: 1px solid color-mix(in oklab, var(--primary) 25%, transparent);
+    border-radius: 999px;
+    background: color-mix(in oklab, var(--primary) 10%, transparent);
+    padding: 0.25rem 0.65rem;
+    color: var(--primary);
+    font-size: 0.75rem;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+body.kaheel-admin .ka-ord-badge::before {
+    content: "";
+    width: 0.4rem;
+    height: 0.4rem;
+    border-radius: 999px;
+    background: var(--primary);
+}
+
+body.kaheel-admin .ka-ord-badge.is-deposit_pending {
+    border-color: color-mix(in oklab, var(--muted-foreground) 25%, transparent);
+    background: var(--muted);
+    color: var(--muted-foreground);
+}
+
+body.kaheel-admin .ka-ord-badge.is-deposit_pending::before {
+    background: var(--muted-foreground);
+}
+
+body.kaheel-admin .ka-progress {
+    min-width: 12rem;
+}
+
+body.kaheel-admin .ka-progress.is-wide {
+    width: 100%;
+}
+
+body.kaheel-admin .ka-progress-top {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.4rem;
+    color: var(--muted-foreground);
+    font-size: 0.68rem;
+}
+
+body.kaheel-admin .ka-progress-top strong {
+    color: var(--foreground);
+}
+
+body.kaheel-admin .ka-track {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 0.5rem;
+    border-radius: 999px;
+    background: var(--muted);
+}
+
+body.kaheel-admin .ka-track-fill {
+    position: absolute;
+    inset-inline-start: 0;
+    top: 0;
+    bottom: 0;
+    border-radius: inherit;
+    background: var(--primary);
+}
+
+body.kaheel-admin .ka-dot {
+    position: relative;
+    width: 0.625rem;
+    height: 0.625rem;
+    border: 1px solid var(--background);
+    border-radius: 999px;
+    background: color-mix(in oklab, var(--muted-foreground) 30%, var(--muted));
+}
+
+body.kaheel-admin .ka-dot.is-on {
+    background: var(--primary);
+}
+
+body.kaheel-admin .ka-ord-hero {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+body.kaheel-admin .ka-ord-card {
+    margin-top: 1rem;
+    border: 1px solid var(--border);
+    border-radius: 0.375rem;
+    background: var(--card);
+    padding: 1.25rem;
+}
+
+body.kaheel-admin .ka-shell .ka-ord-card > * + *,
+body.kaheel-admin .ka-shell .ka-ord-panel > h3 + *,
+body.kaheel-admin .ka-shell .ka-ord-panel > .ka-btn + *,
+body.kaheel-admin .ka-shell .ka-ord-panel > a + .ka-btn,
+body.kaheel-admin .ka-shell .ka-ord-thread > h3 + p,
+body.kaheel-admin .ka-shell .ka-ord-thread > p + .ka-ord-actions,
+body.kaheel-admin .ka-shell p.ka-ord-hint,
+body.kaheel-admin .ka-shell p.ka-ord-error,
+body.kaheel-admin .ka-shell p.ka-ord-ok,
+body.kaheel-admin .ka-shell p.ka-ord-extra,
+body.kaheel-admin .ka-shell p.ka-unread-note {
+    margin-top: 0.85rem;
+}
+
+body.kaheel-admin .ka-ord-grid {
+    display: grid;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+body.kaheel-admin .ka-ord-grid p {
+    margin: 0;
+    color: var(--muted-foreground);
+    font-size: 0.75rem;
+}
+
+body.kaheel-admin .ka-ord-grid strong {
+    display: block;
+    margin-top: 0.25rem;
+    font-weight: 500;
+}
+
+body.kaheel-admin .ka-ord-alts-amount {
+    display: grid;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+    max-width: 40rem;
+}
+
+body.kaheel-admin .ka-ord-alts-pair {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+    align-items: end;
+}
+
+body.kaheel-admin .ka-ord-alts-vat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.35rem;
+    padding: 0.35rem 0.7rem;
+    border-radius: 999px;
+    background: color-mix(in oklab, var(--primary) 10%, transparent);
+    color: var(--primary);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-align: center;
+}
+
+body.kaheel-admin .ka-ord-alts-vat em {
+    font-style: normal;
+    font-size: 0.8rem;
+}
+
+body.kaheel-admin .ka-ord-alts-pair .ka-field input[readonly] {
+    background: color-mix(in oklab, var(--muted) 55%, transparent);
+    font-weight: 600;
+    color: var(--primary);
+    cursor: default;
+}
+
+@media (min-width: 640px) {
+    body.kaheel-admin .ka-ord-alts-pair {
+        grid-template-columns: 1fr auto 1fr;
+        align-items: end;
+    }
+}
+
+body.kaheel-admin .ka-ord-alts-ref {
+    margin-top: 0.6rem;
+}
+
+body.kaheel-admin .ka-ord-alts-ref p {
+    margin: 0.2rem 0 0;
+    font-size: 0.8rem;
+}
+
+body.kaheel-admin .ka-ord-hint {
+    margin: 0.75rem 0 0;
+    color: var(--muted-foreground);
+    font-size: 0.875rem;
+}
+
+body.kaheel-admin .ka-ord-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.875rem;
+}
+
+body.kaheel-admin .ka-ord-file,
+body.kaheel-admin .ka-ord-line a {
+    color: var(--primary);
+    font-size: 0.875rem;
+}
+
+body.kaheel-admin .ka-ord-file {
+    display: block;
+    margin-top: 0.35rem;
+}
+
+body.kaheel-admin .ka-file-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+    margin-top: 0.75rem;
+}
+
+body.kaheel-admin .ka-design-note {
+    margin: 0 0 0.5rem;
+    color: var(--muted-foreground);
+    font-size: 0.75rem;
+}
+
+body.kaheel-admin .ka-design-versions,
+body.kaheel-admin .ka-design-history {
+    margin-top: 0.85rem;
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    padding: 0.75rem 0.9rem;
+}
+
+body.kaheel-admin .ka-design-versions summary,
+body.kaheel-admin .ka-design-history summary {
+    cursor: pointer;
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+body.kaheel-admin .ka-design-history ol {
+    margin: 0.75rem 0 0;
+    padding: 0 0 0 0.9rem;
+    border-inline-start: 1px solid var(--border);
+    list-style: none;
+    display: grid;
+    gap: 0.7rem;
+}
+
+body.kaheel-admin .ka-design-history li p {
+    margin: 0;
+    font-size: 0.85rem;
+}
+
+body.kaheel-admin .ka-design-history-meta {
+    color: var(--muted-foreground);
+    font-size: 0.75rem;
+}
+
+body.kaheel-admin a.ka-file-tile {
+    display: grid;
+    gap: 0.35rem;
+    width: 5.5rem;
+    color: inherit;
+    text-decoration: none;
+}
+
+body.kaheel-admin .ka-file-thumb {
+    display: grid;
+    place-items: center;
+    width: 5.5rem;
+    height: 5.5rem;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 0.55rem;
+    background: var(--muted) center / cover no-repeat;
+}
+
+body.kaheel-admin .ka-file-thumb.is-pdf {
+    background: #fff5f5;
+}
+
+body.kaheel-admin .ka-file-pdf {
+    display: grid;
+    place-items: center;
+    width: 2.55rem;
+    height: 3.1rem;
+    border-radius: 0.3rem;
+    background: #e11d48;
+    color: #fff;
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    box-shadow: 0 4px 10px rgb(225 29 72 / 0.28);
+}
+
+body.kaheel-admin .ka-file-name {
+    overflow: hidden;
+    color: var(--muted-foreground);
+    font-size: 0.7rem;
+    line-height: 1.3;
+    text-align: center;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+body.kaheel-admin .ka-file-time {
+    display: block;
+    margin-top: 0.15rem;
+    color: var(--muted-foreground);
+    font-size: 0.65rem;
+    line-height: 1.35;
+    text-align: center;
+    white-space: normal;
+}
+
+body.kaheel-admin .ka-ord-contract {
+    max-height: 16rem;
+    overflow: auto;
+    margin-top: 0.75rem;
+    white-space: pre-wrap;
+    border: 1px solid var(--border);
+    border-radius: 0.375rem;
+    background: var(--muted);
+    padding: 0.75rem;
+    font-size: 0.75rem;
+}
+
+body.kaheel-admin .ka-ord-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    margin-top: 1rem;
+}
+
+body.kaheel-admin .ka-ord-panel {
+    border: 1px solid var(--border);
+    border-radius: 0.375rem;
+    padding: 1rem;
+}
+
+body.kaheel-admin .ka-ord-panel > h3 {
+    margin: 0;
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+body.kaheel-admin .ka-ord-panel > h3.ka-ord-sub {
+    margin-top: 1.25rem;
+}
+
+body.kaheel-admin .ka-ord-panel .ka-ord-actions button.ka-btn-outline {
+    margin-top: 0;
+}
+
+body.kaheel-admin .ka-ord-form,
+body.kaheel-admin .ka-ord-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 0.75rem;
+}
+
+body.kaheel-admin .ka-ord-actions > .ka-btn {
+    margin-top: 0;
+}
+
+body.kaheel-admin .ka-ord-final-only {
+    margin-top: 1.25rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+}
+
+body.kaheel-admin .ka-ord-final-only h3 {
+    margin: 0 0 0.35rem;
+    font-size: 1rem;
+}
+
+body.kaheel-admin .ka-ord-uploads {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+    margin-top: 0.75rem;
+}
+
+@media (min-width: 640px) {
+    body.kaheel-admin .ka-ord-uploads {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+body.kaheel-admin .ka-ord-uploads .ka-field,
+body.kaheel-admin .ka-ord-form .ka-field {
+    flex: 1;
+    min-width: 12rem;
+}
+
+body.kaheel-admin .ka-ord-uploads .ka-field.is-required {
+    outline: 1px solid #c45c4a;
+    outline-offset: 4px;
+    border-radius: 10px;
+}
+
+body.kaheel-admin .ka-field input[type="file"],
+body.kaheel-admin .ka-orders input[type="file"],
+body.kaheel-admin .ka-packages input[type="file"],
+body.kaheel-admin .ka-drop input[type="file"],
+body.kaheel-admin input.ka-drop-input {
+    display: none !important;
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: hidden !important;
+    clip: rect(0 0 0 0) !important;
+    border: 0 !important;
+    opacity: 0 !important;
+}
+
+body.kaheel-admin .ka-drop {
+    position: relative;
+    display: grid;
+    gap: 0.65rem;
+}
+
+body.kaheel-admin .ka-drop.is-over .ka-drop-zone {
+    border-color: var(--primary);
+}
+
+body.kaheel-admin .ka-drop-zone {
+    display: grid;
+    justify-items: center;
+    gap: 0.35rem;
+    width: 100%;
+    border: 1px dashed var(--border);
+    border-radius: 0.75rem;
+    background: color-mix(in oklab, var(--muted) 55%, #fff);
+    padding: 1.1rem 0.9rem;
+    text-align: center;
+    cursor: pointer;
+}
+
+body.kaheel-admin .ka-drop-zone:hover {
+    border-color: var(--primary);
+}
+
+body.kaheel-admin .ka-drop-zone strong {
+    font-size: 0.8125rem;
+    font-weight: 600;
+}
+
+body.kaheel-admin .ka-drop-zone span {
+    color: var(--muted-foreground);
+    font-size: 0.75rem;
+}
+
+body.kaheel-admin .ka-drop-list {
+    display: grid;
+    gap: 0.5rem;
+}
+
+body.kaheel-admin .ka-drop-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: 0.7rem;
+    background: #fff;
+    padding: 0.5rem 0.65rem;
+}
+
+body.kaheel-admin .ka-drop-thumb {
+    flex: 0 0 3.5rem;
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 0.45rem;
+    background: var(--muted) center / cover no-repeat;
+}
+
+body.kaheel-admin .ka-drop-thumb.is-pdf {
+    display: grid;
+    place-items: center;
+    background: #e11d48;
+    color: #fff;
+    font-size: 0.7rem;
+    font-weight: 800;
+}
+
+body.kaheel-admin .ka-drop-meta {
+    display: grid;
+    gap: 0.15rem;
+    min-width: 0;
+    flex: 1;
+}
+
+body.kaheel-admin .ka-drop-meta strong {
+    overflow: hidden;
+    font-size: 0.8125rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+body.kaheel-admin .ka-drop-meta em {
+    color: var(--muted-foreground);
+    font-size: 0.7rem;
+    font-style: normal;
+}
+
+body.kaheel-admin .ka-drop-x {
+    width: 1.75rem;
+    height: 1.75rem;
+    border: 0;
+    border-radius: 999px;
+    background: var(--muted);
+    font-size: 1.1rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+body.kaheel-admin .ka-drop-item.is-gallery .ka-drop-meta input {
+    width: 100%;
+    min-width: 0;
+    height: 1.85rem;
+    border: 1px solid var(--border);
+    border-radius: 0.4rem;
+    padding: 0 0.5rem;
+    font: inherit;
+    font-size: 0.75rem;
+}
+
+body.kaheel-admin .ka-ord-events {
+    display: grid;
+    gap: 0.85rem;
+    margin-top: 1rem;
+}
+
+body.kaheel-admin .ka-ord-event {
+    margin: 0;
+    border: 1px solid var(--border);
+    border-radius: 0.55rem;
+    background: color-mix(in oklab, var(--muted) 45%, transparent);
+    padding: 1rem 1.1rem;
+}
+
+body.kaheel-admin .ka-ord-event-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.35rem 1.25rem;
+}
+
+body.kaheel-admin .ka-ord-event-top > strong {
+    min-width: 0;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.7;
+}
+
+body.kaheel-admin .ka-ord-event-meta {
+    margin: 0;
+    color: var(--muted-foreground);
+    font-size: 0.8125rem;
+    font-weight: 400;
+    line-height: 1.7;
+}
+
+body.kaheel-admin .ka-ord-event-note {
+    margin: 0.8rem 0 0;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--border);
+    color: var(--foreground);
+    font-size: 0.875rem;
+    font-weight: 400;
+    line-height: 1.8;
+}
+
+body.kaheel-admin .ka-ord-block,
+body.kaheel-admin .ka-ord-msg {
+    margin-top: 0.5rem;
+    border-radius: 0.5rem;
+    background: color-mix(in oklab, var(--muted) 50%, transparent);
+    padding: 0.65rem 0.75rem;
+}
+
+body.kaheel-admin .ka-ord-msg.is-admin {
+    border: 1px solid color-mix(in oklab, var(--primary) 35%, transparent);
+    background: color-mix(in oklab, var(--primary) 8%, transparent);
+}
+
+body.kaheel-admin .ka-ord-extra {
+    margin: 0.25rem 0 0;
+    color: var(--primary);
+    font-size: 0.75rem;
+}
+
+body.kaheel-admin .ka-comp-card {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 0.75rem;
+    border: 1px dashed var(--border);
+    border-radius: 0.5rem;
+    padding: 1rem;
+}
+
+body.kaheel-admin .ka-comp-card > * {
+    width: 100%;
+    min-width: 0;
+}
+
+body.kaheel-admin .ka-comp-flags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-bottom: 0.7rem;
+}
+
+body.kaheel-admin .ka-comp-flag {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.12rem 0.5rem;
+    border-radius: 999px;
+    background: color-mix(in oklab, var(--primary) 12%, white);
+    color: var(--primary);
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+body.kaheel-admin .ka-comp-delta {
+    display: inline-block;
+    margin-inline-start: 0.65rem;
+    font-size: 0.75rem;
+}
+
+body.kaheel-admin .ka-comp-grid {
+    display: grid;
+    gap: 0.65rem;
+    grid-template-columns: 1fr 1fr;
+}
+
+body.kaheel-admin .ka-comp-grid .ka-field {
+    min-width: 0;
+    margin: 0;
+}
+
+body.kaheel-admin .ka-alt-rows {
+    list-style: none;
+    display: grid;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+}
+
+body.kaheel-admin .ka-alt-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) max-content;
+    align-items: center;
+    gap: 1rem;
+    width: 100%;
+    padding: 0.8rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 0.7rem;
+    background: color-mix(in oklab, var(--muted) 40%, white);
+}
+
+body.kaheel-admin .ka-alt-row-name {
+    min-width: 0;
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+body.kaheel-admin .ka-alt-row-delta {
+    justify-self: end;
+    white-space: nowrap;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--primary);
+    font-variant-numeric: tabular-nums;
+}
+
+body.kaheel-admin .ka-comp-alts {
+    display: grid;
+    gap: 0.75rem;
+    margin: 0;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+}
+
+body.kaheel-admin .ka-comp-alts-title {
+    display: block;
+    margin: 0;
+    font-size: 0.8125rem;
+    font-weight: 600;
+}
+
+body.kaheel-admin .ka-comp-card-foot {
+    display: flex;
+    justify-content: flex-start;
+    padding-top: 0.25rem;
+}
+
+body.kaheel-admin .ka-shell p.ka-comp-price,
+body.kaheel-admin .ka-shell p.ka-comp-sum {
+    display: block;
+    float: none;
+    margin: 0;
+    padding-top: 0.85rem;
+    border-top: 1px solid var(--border);
+    color: var(--primary);
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+body.kaheel-admin .ka-comp-alts-title .ka-sup-muted {
+    margin-inline-start: 0.5rem;
+    font-weight: 400;
+}
+
+body.kaheel-admin .ka-comp-alts > p.ka-sup-muted {
+    margin-top: 0.85rem;
+}
+
+@media (max-width: 760px) {
+    body.kaheel-admin .ka-comp-grid {
+        grid-template-columns: 1fr;
+    }
+
+    body.kaheel-admin .ka-comp-spacer {
+        display: none;
+    }
+}
+
+body.kaheel-admin .ka-ord-thread {
+    margin-top: 1.25rem;
+    border-top: 1px solid var(--border);
+    padding-top: 0.25rem;
+}
+
+body.kaheel-admin .ka-chat-layer {
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-start;
+    padding: 1.25rem;
+    background: rgb(0 0 0 / 0.28);
+}
+
+body.kaheel-admin .ka-chat {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: min(24rem, 100%);
+    height: min(36rem, calc(100vh - 2.5rem));
+    border: 1px solid var(--border);
+    border-radius: 1rem;
+    background: var(--card, #fff);
+    box-shadow: 0 16px 40px rgb(0 0 0 / 0.16);
+    overflow: hidden;
+}
+
+body.kaheel-admin .ka-chat-head {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.85rem 1rem;
+    border-bottom: 1px solid var(--border);
+}
+
+body.kaheel-admin .ka-chat-head strong {
+    display: block;
+    font-size: 0.95rem;
+}
+
+body.kaheel-admin .ka-chat-head p {
+    margin: 0.15rem 0 0;
+    color: var(--muted-foreground);
+    font-size: 0.75rem;
+}
+
+body.kaheel-admin .ka-chat-avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    flex: 0 0 auto;
+    border-radius: 999px;
+    background: var(--primary);
+    color: var(--primary-foreground);
+    font-weight: 600;
+}
+
+body.kaheel-admin .ka-chat-close {
+    all: unset;
+    margin-inline-start: auto;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 999px;
+    text-align: center;
+    line-height: 2rem;
+    cursor: pointer;
+    color: var(--foreground);
+    font-size: 1.25rem;
+}
+
+body.kaheel-admin .ka-chat-log {
+    flex: 1;
+    overflow: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    padding: 1rem;
+    background: oklch(98.5% 0.006 75);
+}
+
+body.kaheel-admin .ka-chat-empty {
+    margin: auto;
+    color: var(--muted-foreground);
+    font-size: 0.875rem;
+    text-align: center;
+}
+
+body.kaheel-admin .ka-chat-row {
+    display: flex;
+    justify-content: flex-start;
+}
+
+body.kaheel-admin .ka-chat-row.is-mine {
+    justify-content: flex-end;
+}
+
+body.kaheel-admin .ka-chat-bubble {
+    max-width: 80%;
+    border-radius: 0.9rem;
+    background: #fff;
+    border: 1px solid var(--border);
+    padding: 0.55rem 0.75rem;
+}
+
+body.kaheel-admin .ka-chat-row.is-mine .ka-chat-bubble {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+}
+
+body.kaheel-admin .ka-chat-row.is-mine .ka-chat-bubble p,
+body.kaheel-admin .ka-chat-row.is-mine .ka-chat-bubble time,
+body.kaheel-admin .ka-chat-row.is-mine .ka-chat-filelink {
+    color: #fff !important;
+}
+
+body.kaheel-admin .ka-chat-bubble p {
+    margin: 0;
+    color: inherit;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    white-space: pre-wrap;
+}
+
+body.kaheel-admin .ka-chat-bubble time {
+    display: block;
+    margin-top: 0.25rem;
+    font-size: 0.6875rem;
+    opacity: 0.75;
+}
+
+body.kaheel-admin .ka-chat-form {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem;
+    border-top: 1px solid var(--border);
+}
+
+body.kaheel-admin .ka-chat-formats {
+    margin: 0;
+    padding: 0 0.85rem 0.75rem;
+    color: var(--muted-foreground);
+    font-size: 0.75rem;
+    line-height: 1.5;
+}
+
+body.kaheel-admin .ka-chat-form input {
+    flex: 1;
+    min-width: 0;
+    height: 2.25rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 0 0.9rem;
+    background: #fff;
+    color: var(--foreground);
+    font: inherit;
+    font-size: 0.875rem;
+}
+
+body.kaheel-admin .ka-chat-form button.ka-btn {
+    width: 2.25rem;
+    padding: 0;
+    border-radius: 999px;
+}
+
+body.kaheel-admin .ka-chat-file {
+    display: none;
+}
+
+body.kaheel-admin .ka-chat-tool {
+    all: unset;
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    flex: 0 0 auto;
+    border-radius: 999px;
+    color: var(--primary);
+    cursor: pointer;
+}
+
+body.kaheel-admin .ka-chat-tool svg,
+body.kaheel-admin .ka-chat-mic svg {
+    width: 1.15rem;
+    height: 1.15rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+body.kaheel-admin .ka-chat-tool:disabled {
+    opacity: 0.45;
+    cursor: default;
+}
+
+body.kaheel-admin .ka-chat-mic.is-recording {
+    background: oklch(62% 0.2 25);
+}
+
+body.kaheel-admin .ka-chat-recording {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-width: 0;
+    color: oklch(62% 0.2 25);
+    font-size: 0.8125rem;
+}
+
+body.kaheel-admin .ka-chat-dot {
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 999px;
+    background: oklch(62% 0.2 25);
+    animation: ka-chat-pulse 1s ease-in-out infinite;
+}
+
+@keyframes ka-chat-pulse {
+    50% { opacity: 0.35; }
+}
+
+body.kaheel-admin .ka-chat-photo,
+body.kaheel-admin .ka-chat-video {
+    display: block;
+    width: min(14rem, 100%);
+    max-height: 12rem;
+    border-radius: 0.65rem;
+    object-fit: cover;
+    cursor: pointer;
+}
+
+body.kaheel-admin .ka-chat-audio {
+    display: block;
+    width: min(14rem, 70vw);
+    height: 2rem;
+}
+
+body.kaheel-admin .ka-chat-preview {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2.5rem 1rem 1rem;
+    background: rgb(0 0 0 / 0.88);
+}
+
+body.kaheel-admin .ka-chat-preview img,
+body.kaheel-admin .ka-chat-preview video {
+    max-width: 100%;
+    max-height: 100%;
+    border-radius: 0.5rem;
+}
+
+body.kaheel-admin .ka-chat-preview .ka-chat-close {
+    position: absolute;
+    top: 0.65rem;
+    inset-inline-end: 0.65rem;
+    color: white;
+}
+
+body.kaheel-admin .ka-ord-error {
+    margin-top: 0.75rem;
+    color: var(--destructive);
+    font-size: 0.875rem;
+}
+
+body.kaheel-admin .ka-ord-ok {
+    margin-top: 0.75rem;
+    color: var(--primary);
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+body.kaheel-admin .ka-ord-subhead {
+    margin: 1.25rem 0 0;
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+body.kaheel-admin .ka-ord-pay-list {
+    margin-top: 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    overflow: hidden;
+}
+
+body.kaheel-admin .ka-ord-pay-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.75rem 0.9rem;
+    border-top: 1px solid var(--border);
+}
+
+body.kaheel-admin .ka-ord-pay-row:first-child {
+    border-top: 0;
+}
+
+body.kaheel-admin .ka-ord-pay-main {
+    display: grid;
+    gap: 0.2rem;
+    min-width: 0;
+    flex: 1;
+}
+
+body.kaheel-admin .ka-ord-pay-main strong {
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+body.kaheel-admin .ka-pay-status.is-rejected,
+body.kaheel-admin .ka-ord-pay-row.is-rejected .ka-pay-status {
+    color: #dc2626;
+    font-weight: 700;
+}
+
+body.kaheel-admin .ka-ord-pay-side {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem;
+}
+
+body.kaheel-admin .ka-ord-pay-side > strong {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--primary);
+}
+
+body.kaheel-admin .ka-ord-pay-side .ka-ord-file {
+    margin-top: 0;
+}
+
+body.kaheel-admin .ka-ord-review {
+    border-color: color-mix(in oklab, var(--primary) 40%, var(--border));
+}
+
+body.kaheel-admin .ka-ord-pay-actions {
+    display: grid;
+    gap: 0.85rem;
+    margin-top: 1rem;
+}
+
+body.kaheel-admin .ka-ord-pay-actions > .ka-sup-muted {
+    margin: 0;
+}
+
+body.kaheel-admin .ka-ord-pay-actions > .ka-btn {
+    margin-top: 0.15rem;
+    justify-self: start;
+}
+
+body.kaheel-admin .ka-ord-advance > .ka-ord-gate,
+body.kaheel-admin .ka-shell .ka-ord-advance > p.ka-sup-muted {
+    margin-top: 1rem;
+    line-height: 1.6;
+}
+
+body.kaheel-admin .ka-ord-date {
+    max-width: 14rem;
+    margin-top: 0.5rem;
+}
+
+@media (min-width: 640px) {
+    body.kaheel-admin .ka-ord-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (min-width: 1024px) {
+    body.kaheel-admin .ka-ord-grid {
+        grid-template-columns: 1fr 1fr 1fr;
+    }
+}
+
+body.kaheel-admin fieldset {
+    border: 0;
+    margin: 0;
+    padding: 0;
+    min-inline-size: 0;
+}
+
+body.kaheel-admin .ka-ord-mobile-list {
+    display: none;
+}
+
+@media (max-width: 760px) {
+    body.kaheel-admin .ka-main {
+        padding: 0.85rem;
+    }
+
+    body.kaheel-admin .ka-ord-search,
+    body.kaheel-admin .ka-ord-filters .ka-field,
+    body.kaheel-admin .ka-ord-filters .ka-field select {
+        min-width: 0;
+        width: 100%;
+        flex: 1 1 100%;
+    }
+
+    body.kaheel-admin .ka-ord-table {
+        display: none;
+    }
+
+    body.kaheel-admin .ka-ord-mobile-list {
+        display: grid;
+        gap: 0.75rem;
+        margin-top: 1.15rem;
+    }
+
+    body.kaheel-admin .ka-ord-mobile-card {
+        display: grid;
+        gap: 0.35rem;
+        width: 100%;
+        border: 1px solid var(--border);
+        border-radius: 0.75rem;
+        background: var(--card);
+        padding: 0.95rem;
+        color: inherit;
+        text-align: start;
+        cursor: pointer;
+        font: inherit;
+    }
+
+    body.kaheel-admin .ka-ord-mobile-top {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 0.65rem;
+    }
+
+    body.kaheel-admin .ka-ord-hero {
+        flex-direction: column;
+    }
+
+    body.kaheel-admin .ka-ord-card {
+        padding: 1rem;
+    }
+
+    body.kaheel-admin .ka-ord-actions,
+    body.kaheel-admin .ka-ord-form {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    body.kaheel-admin .ka-ord-actions > .ka-btn,
+    body.kaheel-admin .ka-ord-form > .ka-btn {
+        width: 100%;
+    }
+
+    body.kaheel-admin .ka-chat-layer {
+        padding: 0;
+        align-items: stretch;
+        justify-content: stretch;
+        background: rgb(0 0 0 / 0.12);
+    }
+
+    body.kaheel-admin .ka-chat {
+        width: 100%;
+        height: 100%;
+        max-height: 100dvh;
+        border-radius: 0;
+        border: 0;
+    }
+
+    body.kaheel-admin .ka-chat-form {
+        flex-wrap: wrap;
+        padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+    }
+
+    body.kaheel-admin .ka-chat-form input {
+        flex: 1 1 8rem;
+    }
+
+    body.kaheel-admin .ka-chat-bubble {
+        max-width: 88%;
+    }
+}

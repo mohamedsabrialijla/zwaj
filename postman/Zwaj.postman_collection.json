@@ -1,0 +1,328 @@
+{
+  "info": {
+    "name": "زوجني API",
+    "description": "واجهة تطبيق زوجني.\n\nالعنوان: {{base_url}}\nالتوثيق: Bearer Token بعد تسجيل الدخول.\n\nحسابات تجريبية بعد تشغيل php artisan db:seed\n- رجل: man@zwaj.test / Zwaj@2026\n- امرأة في الرياض: woman@zwaj.test / Zwaj@2026\n- امرأة في جدة: woman.jeddah@zwaj.test / Zwaj@2026\n\nرمز نسيت كلمة المرور يظهر في الرد فقط عندما يكون APP_DEBUG=true.\nالرجل يرى ملفات النساء، والمرأة ترى ملفات الرجال.\nيُسمح بطلب زواج نشط واحد، ثم يُسحب أو يُلغى قبل طلب جديد.\n\nشغّل مجلد الدخول أولاً حتى يُحفظ token وpartner_id.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {"key": "base_url", "value": "http://127.0.0.1:8000"},
+    {"key": "token", "value": ""},
+    {"key": "new_token", "value": ""},
+    {"key": "partner_id", "value": ""},
+    {"key": "request_id", "value": ""},
+    {"key": "notification_id", "value": ""},
+    {"key": "reset_code", "value": ""}
+  ],
+  "item": [
+    {
+      "name": "الحقول",
+      "item": [
+        {
+          "name": "خيارات وحقول النماذج",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Accept", "value": "application/json"}],
+            "url": "{{base_url}}/api/options"
+          }
+        }
+      ]
+    },
+    {
+      "name": "١ الدخول",
+      "item": [
+        {
+          "name": "تسجيل الدخول",
+          "event": [{"listen": "test", "script": {"type": "text/javascript", "exec": ["const json = pm.response.json();", "if (json.success && json.data && json.data.token) {", "    pm.collectionVariables.set('token', json.data.token);", "}"]}}],
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Accept", "value": "application/json"}, {"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\n  \"email\": \"man@zwaj.test\",\n  \"password\": \"Zwaj@2026\"\n}"},
+            "url": "{{base_url}}/api/auth/login"
+          }
+        },
+        {
+          "name": "بيانات الحساب",
+          "request": {
+            "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "{{token}}", "type": "string"}]},
+            "method": "GET",
+            "header": [{"key": "Accept", "value": "application/json"}],
+            "url": "{{base_url}}/api/auth/me"
+          }
+        },
+        {
+          "name": "تسجيل الخروج",
+          "request": {
+            "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "{{token}}", "type": "string"}]},
+            "method": "POST",
+            "header": [{"key": "Accept", "value": "application/json"}],
+            "url": "{{base_url}}/api/auth/logout"
+          }
+        }
+      ]
+    },
+    {
+      "name": "٢ تسجيل مستخدم",
+      "item": [
+        {
+          "name": "إنشاء حساب",
+          "event": [{"listen": "test", "script": {"type": "text/javascript", "exec": ["const json = pm.response.json();", "if (json.success && json.data && json.data.token) {", "    pm.collectionVariables.set('new_token', json.data.token);", "}"]}}],
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Accept", "value": "application/json"}, {"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\n  \"name\": \"ليلى محمد\",\n  \"email\": \"user{{$timestamp}}@zwaj.test\",\n  \"password\": \"Zwaj@2026\",\n  \"password_confirmation\": \"Zwaj@2026\",\n  \"account_type\": \"woman\"\n}"},
+            "url": "{{base_url}}/api/auth/register",
+            "description": "account_type: man أو woman"
+          }
+        }
+      ]
+    },
+    {
+      "name": "٣ نسيت كلمة المرور",
+      "item": [
+        {
+          "name": "إرسال رمز الاستعادة",
+          "event": [{"listen": "test", "script": {"type": "text/javascript", "exec": ["const json = pm.response.json();", "if (json.data && json.data.reset_code) {", "    pm.collectionVariables.set('reset_code', json.data.reset_code);", "}"]}}],
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Accept", "value": "application/json"}, {"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\n  \"email\": \"man@zwaj.test\"\n}"},
+            "url": "{{base_url}}/api/auth/forgot-password"
+          }
+        },
+        {
+          "name": "تعيين كلمة المرور",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Accept", "value": "application/json"}, {"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\n  \"email\": \"man@zwaj.test\",\n  \"code\": \"{{reset_code}}\",\n  \"password\": \"Zwaj@2026\",\n  \"password_confirmation\": \"Zwaj@2026\"\n}"},
+            "url": "{{base_url}}/api/auth/reset-password",
+            "description": "يعيد كلمة المرور التجريبية حتى تبقى طلبات الدخول في المجموعة شغالة. غيّرها إذا أردت كلمة جديدة، ثم عدّل طلب الدخول."
+          }
+        }
+      ]
+    },
+    {
+      "name": "٤ استكمال الملف الشخصي",
+      "item": [
+        {
+          "name": "حفظ الملف لأول مرة",
+          "request": {
+            "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "{{new_token}}", "type": "string"}]},
+            "method": "POST",
+            "header": [{"key": "Accept", "value": "application/json"}, {"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\n  \"display_name\": \"ليلى\",\n  \"birth_year\": 1999,\n  \"city\": \"الدمام\",\n  \"district\": \"الشاطئ\",\n  \"education\": \"بكالوريوس\",\n  \"occupation\": \"محاسبة\",\n  \"marital_status\": \"أعزب/عزباء\",\n  \"religiosity\": \"محافظ\",\n  \"bio\": \"معلومات إضافية ترغبون ذكرها\",\n  \"expectations\": \"توقعات الحياة الزوجية\",\n  \"published\": false,\n  \"details\": {\n    \"tribal\": \"غير قبلي\",\n    \"nationality\": \"سعودي/ة\",\n    \"region\": \"الشرقية\",\n    \"height\": 160,\n    \"weight\": 55,\n    \"build\": \"متوسط/ة\",\n    \"skin\": \"حنطي فاتح\",\n    \"prayer\": \"غالباً\",\n    \"hijab\": \"حجاب\",\n    \"health\": \"سليم/ة\",\n    \"smoking\": \"لا\",\n    \"employment_status\": \"تعمل\",\n    \"sector\": \"خاص\",\n    \"income\": \"8,000 - 15,000\",\n    \"housing\": \"مع الأهل\",\n    \"work_after\": \"حسب الاتفاق\",\n    \"children\": 0,\n    \"wants_children\": \"نعم\",\n    \"accept_polygamy\": \"لا\",\n    \"relocate\": \"ممكن\",\n    \"marriage_type\": \"زواج معلن\"\n  },\n  \"partner_prefs\": {\n    \"age_min\": 25,\n    \"age_max\": 40,\n    \"religiosity\": \"ملتزم\",\n    \"education\": \"بكالوريوس\",\n    \"smoking\": \"غير مدخن/ة فقط\",\n    \"marital_status\": \"لم يسبق له/لها الزواج\"\n  }\n}"},
+            "url": "{{base_url}}/api/profile",
+            "description": "يستخدم توكن الحساب الجديد. الحقول الإلزامية: الاسم، سنة الميلاد، المدينة، المؤهل، الحالة الاجتماعية، التدين، النسب، الجنسية، الطول، الصلاة، التدخين، الحالة الصحية. قائمة القيم الكاملة في GET /api/options."
+          }
+        },
+        {
+          "name": "عرض ملفي",
+          "request": {
+            "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "{{token}}", "type": "string"}]},
+            "method": "GET",
+            "header": [{"key": "Accept", "value": "application/json"}],
+            "url": "{{base_url}}/api/profile"
+          }
+        }
+      ]
+    },
+    {
+      "name": "٥ قائمة الشركاء",
+      "item": [
+        {
+          "name": "الشركاء حسب الجنس",
+          "event": [{"listen": "test", "script": {"type": "text/javascript", "exec": ["const json = pm.response.json();", "const first = json.data && json.data.partners && json.data.partners[0];", "if (first) pm.collectionVariables.set('partner_id', String(first.id));"]}}],
+          "request": {
+            "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "{{token}}", "type": "string"}]},
+            "method": "GET",
+            "header": [{"key": "Accept", "value": "application/json"}],
+            "url": "{{base_url}}/api/partners?sort=match&page=1",
+            "description": "لا يُرسل الجنس. الرجل يستقبل النساء والمرأة تستقبل الرجال. الملفات المنشورة فقط."
+          }
+        }
+      ]
+    },
+    {
+      "name": "٦ البحث والتصفية",
+      "item": [
+        {
+          "name": "بحث وتصفية",
+          "request": {
+            "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "{{token}}", "type": "string"}]},
+            "method": "GET",
+            "header": [{"key": "Accept", "value": "application/json"}],
+            "url": {
+              "raw": "{{base_url}}/api/partners?q=نور&city=الرياض&marital_status=أعزب/عزباء&tribal=قبلي&education=بكالوريوس&religiosity=ملتزم&nationality=سعودي/ة&non_smoker=1&min_age=22&max_age=35&min_height=150&max_height=180&sort=match&page=1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "partners"],
+              "query": [
+                {"key": "q", "value": "نور", "description": "بحث في الاسم أو المهنة أو المدينة"},
+                {"key": "city", "value": "الرياض"},
+                {"key": "marital_status", "value": "أعزب/عزباء"},
+                {"key": "tribal", "value": "قبلي", "description": "قبلي أو غير قبلي"},
+                {"key": "education", "value": "بكالوريوس"},
+                {"key": "religiosity", "value": "ملتزم"},
+                {"key": "nationality", "value": "سعودي/ة"},
+                {"key": "non_smoker", "value": "1"},
+                {"key": "min_age", "value": "22"},
+                {"key": "max_age", "value": "35"},
+                {"key": "min_height", "value": "150"},
+                {"key": "max_height", "value": "180"},
+                {"key": "sort", "value": "match", "description": "match أو newest أو youngest"},
+                {"key": "page", "value": "1"}
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "٧ تفاصيل الشريك",
+      "item": [
+        {
+          "name": "تفاصيل الملف",
+          "request": {
+            "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "{{token}}", "type": "string"}]},
+            "method": "GET",
+            "header": [{"key": "Accept", "value": "application/json"}],
+            "url": "{{base_url}}/api/partners/{{partner_id}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "٨ طلب الزواج",
+      "item": [
+        {
+          "name": "إرسال طلب للإدارة",
+          "event": [{"listen": "test", "script": {"type": "text/javascript", "exec": ["const json = pm.response.json();", "if (json.success && json.data && json.data.id) {", "    pm.collectionVariables.set('request_id', String(json.data.id));", "}"]}}],
+          "request": {
+            "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "{{token}}", "type": "string"}]},
+            "method": "POST",
+            "header": [{"key": "Accept", "value": "application/json"}, {"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\n  \"partner_id\": {{partner_id}},\n  \"message\": \"أرغب بالتقدم لهذا الملف عبر الإدارة\"\n}"},
+            "url": "{{base_url}}/api/marriage-requests",
+            "description": "يتطلب ملفاً مكتملاً، ولا يُقبل إذا كان هناك طلب حالته قيد المراجعة أو موافقة مبدئية."
+          }
+        }
+      ]
+    },
+    {
+      "name": "٩ سحب الطلب أو إلغاؤه",
+      "item": [
+        {
+          "name": "سحب الطلب",
+          "request": {
+            "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "{{token}}", "type": "string"}]},
+            "method": "POST",
+            "header": [{"key": "Accept", "value": "application/json"}],
+            "url": "{{base_url}}/api/marriage-requests/{{request_id}}/withdraw"
+          }
+        },
+        {
+          "name": "إلغاء الطلب",
+          "request": {
+            "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "{{token}}", "type": "string"}]},
+            "method": "POST",
+            "header": [{"key": "Accept", "value": "application/json"}],
+            "url": "{{base_url}}/api/marriage-requests/{{request_id}}/cancel",
+            "description": "نفس شرط السحب: الطلب ما زال نشطاً. لا تشغّل السحب والإلغاء على نفس الطلب."
+          }
+        }
+      ]
+    },
+    {
+      "name": "١٠ قائمة الطلبات",
+      "item": [
+        {
+          "name": "طلباتي",
+          "request": {
+            "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "{{token}}", "type": "string"}]},
+            "method": "GET",
+            "header": [{"key": "Accept", "value": "application/json"}],
+            "url": "{{base_url}}/api/marriage-requests"
+          }
+        }
+      ]
+    },
+    {
+      "name": "١١ الإشعارات",
+      "item": [
+        {
+          "name": "قائمة الإشعارات",
+          "event": [{"listen": "test", "script": {"type": "text/javascript", "exec": ["const json = pm.response.json();", "const first = json.data && json.data.notifications && json.data.notifications[0];", "if (first) pm.collectionVariables.set('notification_id', String(first.id));"]}}],
+          "request": {
+            "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "{{token}}", "type": "string"}]},
+            "method": "GET",
+            "header": [{"key": "Accept", "value": "application/json"}],
+            "url": "{{base_url}}/api/notifications"
+          }
+        },
+        {
+          "name": "تعليم إشعار كمقروء",
+          "request": {
+            "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "{{token}}", "type": "string"}]},
+            "method": "POST",
+            "header": [{"key": "Accept", "value": "application/json"}],
+            "url": "{{base_url}}/api/notifications/{{notification_id}}/read"
+          }
+        },
+        {
+          "name": "تعليم الكل كمقروء",
+          "request": {
+            "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "{{token}}", "type": "string"}]},
+            "method": "POST",
+            "header": [{"key": "Accept", "value": "application/json"}],
+            "url": "{{base_url}}/api/notifications/read-all"
+          }
+        }
+      ]
+    },
+    {
+      "name": "١٢ تعديل الملف",
+      "item": [
+        {
+          "name": "تعديل الملف الشخصي",
+          "request": {
+            "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "{{token}}", "type": "string"}]},
+            "method": "PUT",
+            "header": [{"key": "Accept", "value": "application/json"}, {"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\n  \"display_name\": \"أحمد\",\n  \"birth_year\": 1992,\n  \"city\": \"الرياض\",\n  \"district\": \"النرجس\",\n  \"education\": \"بكالوريوس\",\n  \"occupation\": \"مهندس معماري\",\n  \"marital_status\": \"أعزب/عزباء\",\n  \"religiosity\": \"ملتزم\",\n  \"bio\": \"أبحث عن زواج جاد ومستقر.\",\n  \"expectations\": \"أسرة هادئة وتفاهم على القرارات.\",\n  \"published\": true,\n  \"details\": {\n    \"tribal\": \"قبلي\",\n    \"tribe\": \"سبيع\",\n    \"nationality\": \"سعودي/ة\",\n    \"region\": \"الوسطى\",\n    \"height\": 178,\n    \"weight\": 78,\n    \"build\": \"متوسط/ة\",\n    \"skin\": \"حنطي\",\n    \"prayer\": \"محافظ/ة دائماً\",\n    \"beard\": \"ملتحٍ\",\n    \"health\": \"سليم/ة\",\n    \"smoking\": \"لا\",\n    \"sector\": \"خاص\",\n    \"income\": \"15,000 - 25,000\",\n    \"housing\": \"إيجار\",\n    \"children\": 0,\n    \"wants_children\": \"نعم\",\n    \"polygamy\": \"لا أنوي التعدد\",\n    \"relocate\": \"ممكن\",\n    \"marriage_type\": \"زواج معلن\"\n  },\n  \"partner_prefs\": {\n    \"age_min\": 22,\n    \"age_max\": 32,\n    \"city\": \"الرياض\",\n    \"religiosity\": \"ملتزم\",\n    \"education\": \"بكالوريوس\",\n    \"smoking\": \"غير مدخن/ة فقط\",\n    \"marital_status\": \"لم يسبق له/لها الزواج\",\n    \"hijab\": \"حجاب ساتر\"\n  }\n}"},
+            "url": "{{base_url}}/api/profile",
+            "description": "نفس الحقول يمكن إرسالها أيضاً إلى POST /api/profile/update إذا كان التطبيق لا يرسل PUT."
+          }
+        }
+      ]
+    },
+    {
+      "name": "١٣ الإعجاب",
+      "item": [
+        {
+          "name": "تسجيل الإعجاب أو إلغاؤه",
+          "request": {
+            "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "{{token}}", "type": "string"}]},
+            "method": "POST",
+            "header": [{"key": "Accept", "value": "application/json"}],
+            "url": "{{base_url}}/api/partners/{{partner_id}}/like",
+            "description": "نفس الطلب يعكس الحالة: مرة يسجّل الإعجاب ومرة يلغيها. الرد فيه liked: true أو false."
+          }
+        }
+      ]
+    },
+    {
+      "name": "١٤ إبلاغ عن ملف",
+      "item": [
+        {
+          "name": "إرسال بلاغ",
+          "request": {
+            "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "{{token}}", "type": "string"}]},
+            "method": "POST",
+            "header": [{"key": "Accept", "value": "application/json"}, {"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\n  \"reason\": \"بيانات غير دقيقة في الملف\"\n}"},
+            "url": "{{base_url}}/api/partners/{{partner_id}}/report"
+          }
+        }
+      ]
+    }
+  ]
+}
