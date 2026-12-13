@@ -1,17 +1,21 @@
 {
   "info": {
     "name": "زوجني API",
-    "description": "واجهة تطبيق زوجني.\n\nالعنوان: {{base_url}}\nالتوثيق: Bearer Token بعد تسجيل الدخول.\n\nحسابات تجريبية بعد تشغيل php artisan db:seed\n- رجل: man@zwaj.test / Zwaj@2026\n- امرأة في الرياض: woman@zwaj.test / Zwaj@2026\n- امرأة في جدة: woman.jeddah@zwaj.test / Zwaj@2026\n\nرمز نسيت كلمة المرور يظهر في الرد فقط عندما يكون APP_DEBUG=true.\nالرجل يرى ملفات النساء، والمرأة ترى ملفات الرجال.\nيُسمح بطلب زواج نشط واحد، ثم يُسحب أو يُلغى قبل طلب جديد.\n\nشغّل مجلد الدخول أولاً حتى يُحفظ token وpartner_id.",
+    "description": "واجهة تطبيق زوجني جاهزة بالبيانات التجريبية.\n\n1. استورد هذا الملف في Postman.\n2. شغّل «دخول رجل» أولاً. يحفظ التوكن ويضبط الشريك على نورة (ملف 2).\n3. بعدها أرسل أي طلب؛ البيانات معبّأة.\n\nالحسابات (كلمة المرور للجميع Zwaj@2026):\n- رجل: man@zwaj.test — الملف 1 أحمد / الرياض\n- امرأة: woman@zwaj.test — الملف 2 نورة / الرياض\n- امرأة: woman.jeddah@zwaj.test — الملف 3 سارة / جدة\n\nالعنوان: http://127.0.0.1:8000\nالرجل يرى النساء، والمرأة ترى الرجال.\nطلب زواج واحد نشط فقط.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
     {"key": "base_url", "value": "http://127.0.0.1:8000"},
     {"key": "token", "value": ""},
     {"key": "new_token", "value": ""},
-    {"key": "partner_id", "value": ""},
+    {"key": "partner_id", "value": "2"},
+    {"key": "man_profile_id", "value": "1"},
+    {"key": "noura_profile_id", "value": "2"},
+    {"key": "sara_profile_id", "value": "3"},
     {"key": "request_id", "value": ""},
     {"key": "notification_id", "value": ""},
-    {"key": "reset_code", "value": ""}
+    {"key": "reset_code", "value": ""},
+    {"key": "demo_password", "value": "Zwaj@2026"}
   ],
   "item": [
     {
@@ -31,13 +35,36 @@
       "name": "١ الدخول",
       "item": [
         {
-          "name": "تسجيل الدخول",
-          "event": [{"listen": "test", "script": {"type": "text/javascript", "exec": ["const json = pm.response.json();", "if (json.success && json.data && json.data.token) {", "    pm.collectionVariables.set('token', json.data.token);", "}"]}}],
+          "name": "دخول رجل — أحمد",
+          "event": [{"listen": "test", "script": {"type": "text/javascript", "exec": ["const json = pm.response.json();", "if (json.success && json.data && json.data.token) {", "    pm.collectionVariables.set('token', json.data.token);", "    pm.collectionVariables.set('partner_id', '2');", "}"]}}],
           "request": {
             "method": "POST",
             "header": [{"key": "Accept", "value": "application/json"}, {"key": "Content-Type", "value": "application/json"}],
             "body": {"mode": "raw", "raw": "{\n  \"email\": \"man@zwaj.test\",\n  \"password\": \"Zwaj@2026\"\n}"},
-            "url": "{{base_url}}/api/auth/login"
+            "url": "{{base_url}}/api/auth/login",
+            "description": "أحمد، الرياض. بعد الدخول الشريك الافتراضي هو نورة (ملف 2)."
+          }
+        },
+        {
+          "name": "دخول امرأة — نورة",
+          "event": [{"listen": "test", "script": {"type": "text/javascript", "exec": ["const json = pm.response.json();", "if (json.success && json.data && json.data.token) {", "    pm.collectionVariables.set('token', json.data.token);", "    pm.collectionVariables.set('partner_id', '1');", "}"]}}],
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Accept", "value": "application/json"}, {"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\n  \"email\": \"woman@zwaj.test\",\n  \"password\": \"Zwaj@2026\"\n}"},
+            "url": "{{base_url}}/api/auth/login",
+            "description": "نورة، الرياض. بعد الدخول الشريك الافتراضي هو أحمد (ملف 1)."
+          }
+        },
+        {
+          "name": "دخول امرأة — سارة",
+          "event": [{"listen": "test", "script": {"type": "text/javascript", "exec": ["const json = pm.response.json();", "if (json.success && json.data && json.data.token) {", "    pm.collectionVariables.set('token', json.data.token);", "    pm.collectionVariables.set('partner_id', '1');", "}"]}}],
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Accept", "value": "application/json"}, {"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\n  \"email\": \"woman.jeddah@zwaj.test\",\n  \"password\": \"Zwaj@2026\"\n}"},
+            "url": "{{base_url}}/api/auth/login",
+            "description": "سارة، جدة. بعد الدخول الشريك الافتراضي هو أحمد (ملف 1)."
           }
         },
         {
